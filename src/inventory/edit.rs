@@ -1,7 +1,7 @@
 //! Inventory YAML mutation helpers for TUI host entry management.
 
 use super::{ConnectionProtocol, SshOptionMap, normalize_ssh_forward_spec};
-use serde_yml::{Mapping, Value};
+use noyalib::compat::serde_yaml::{Mapping, Value};
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::os::unix::fs::OpenOptionsExt;
@@ -267,7 +267,7 @@ fn load_inventory_document(source_file: &Path) -> io::Result<Value> {
         return Ok(Value::Mapping(Mapping::new()));
     }
 
-    let parsed = serde_yml::from_str::<Value>(&contents).map_err(|err| {
+    let parsed = noyalib::compat::serde_yaml::from_str::<Value>(&contents).map_err(|err| {
         io::Error::new(
             io::ErrorKind::InvalidData,
             format!("failed to parse inventory YAML '{}': {err}", source_file.display()),
@@ -284,7 +284,7 @@ fn load_inventory_document(source_file: &Path) -> io::Result<Value> {
 }
 
 fn write_inventory_document(source_file: &Path, document: &Value) -> io::Result<()> {
-    let mut rendered = serde_yml::to_string(document).map_err(|err| {
+    let mut rendered = noyalib::compat::serde_yaml::to_string(document).map_err(|err| {
         io::Error::new(
             io::ErrorKind::InvalidData,
             format!("failed to serialize inventory YAML '{}': {err}", source_file.display()),

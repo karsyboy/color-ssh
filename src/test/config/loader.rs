@@ -29,7 +29,7 @@ rules: []
 unknown_top_level: true
 "##;
 
-    let err = serde_yml::from_str::<Config>(yaml).expect_err("unknown field should fail schema validation");
+    let err = noyalib::compat::serde_yaml::from_str::<Config>(yaml).expect_err("unknown field should fail schema validation");
     assert!(err.to_string().contains("unknown field"));
 }
 
@@ -45,7 +45,7 @@ palette:
 rules: []
 "##;
 
-    let config = serde_yml::from_str::<Config>(yaml).expect("overlay auto policy should deserialize");
+    let config = noyalib::compat::serde_yaml::from_str::<Config>(yaml).expect("overlay auto policy should deserialize");
     let interactive = config.interactive_settings.expect("interactive settings");
     assert_eq!(interactive.overlay_auto_policy, HighlightOverlayAutoPolicy::Reduced);
 }
@@ -53,7 +53,7 @@ rules: []
 #[test]
 fn omitted_interactive_settings_match_empty_block_defaults() {
     fn effective_settings(yaml: &str) -> InteractiveSettings {
-        serde_yml::from_str::<Config>(yaml)
+        noyalib::compat::serde_yaml::from_str::<Config>(yaml)
             .expect("config should deserialize")
             .interactive_settings
             .unwrap_or_default()

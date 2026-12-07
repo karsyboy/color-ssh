@@ -2,14 +2,14 @@
 
 use super::error::{InventoryResult, invalid_inventory};
 use super::model::{ConnectionProtocol, InventoryHostRaw, InventoryIncludeRaw, InventoryNodeRaw, ParsedInventoryDocument};
-use serde_yml::{Mapping, Value};
+use noyalib::compat::serde_yaml::{Mapping, Value};
 use std::fs;
 use std::path::Path;
 
 pub(super) fn parse_inventory_document(inventory_path: &Path) -> InventoryResult<ParsedInventoryDocument> {
     let contents = fs::read_to_string(inventory_path)
         .map_err(|err| invalid_inventory(inventory_path, format!("failed to read inventory YAML '{}': {err}", inventory_path.display())))?;
-    let yaml: Value = serde_yml::from_str(&contents)
+    let yaml: Value = noyalib::compat::serde_yaml::from_str(&contents)
         .map_err(|err| invalid_inventory(inventory_path, format!("failed to parse inventory YAML '{}': {err}", inventory_path.display())))?;
     parse_inventory_document_value(&yaml, inventory_path)
 }

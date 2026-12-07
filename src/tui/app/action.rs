@@ -46,9 +46,5 @@ pub(crate) fn should_mark_ui_dirty_for_key(app: &AppState, key: &KeyEvent) -> bo
         && app.vault_status_modal.is_none()
         && !app.search_mode;
 
-    if direct_terminal_input && key.modifiers.is_empty() && matches!(key.code, KeyCode::Char(_) | KeyCode::Enter | KeyCode::Tab) {
-        return false;
-    }
-
-    true
+    !(direct_terminal_input && key.modifiers.is_empty() && matches!(key.code, KeyCode::Char(_) | KeyCode::Enter | KeyCode::Tab))
 }
