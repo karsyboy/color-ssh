@@ -24,7 +24,7 @@ impl ConfigLoader {
             err
         })?;
 
-        match serde_yml::from_str::<Config>(&config_content) {
+        match noyalib::compat::serde_yaml::from_str::<Config>(&config_content) {
             Ok(mut config) => {
                 config.metadata.config_path = self.config_path;
                 log_debug!("Parsed configuration successfully");

@@ -3,7 +3,7 @@
 use crate::args::validate_vault_entry_name;
 use crate::inventory::{ConnectionProtocol, EditableInventoryHost, FolderId, InventoryHost, SshOptionMap};
 use crate::tui::text_edit;
-use serde_yml::{Mapping, Value};
+use noyalib::compat::serde_yaml::{Mapping, Value};
 use std::collections::{BTreeMap, HashSet};
 use std::path::PathBuf;
 
@@ -1281,7 +1281,7 @@ fn parse_yaml_value(raw: &str, field: &'static str) -> Result<Value, HostEditorV
         return Ok(Value::Null);
     }
 
-    serde_yml::from_str::<Value>(trimmed).map_err(|err| HostEditorValidationError::InvalidYamlField {
+    noyalib::compat::serde_yaml::from_str::<Value>(trimmed).map_err(|err| HostEditorValidationError::InvalidYamlField {
         field,
         detail: err.to_string(),
     })
