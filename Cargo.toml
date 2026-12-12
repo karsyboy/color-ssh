@@ -32,7 +32,7 @@ getrandom = "0.4.4"
 interprocess = "2.4.11"
 nix = { version = "0.32.0", features = ["fs", "user"] }
 notify = "9.0.0"
-noyalib = { version = "0.0.64", default-features = false, features = ["std", "compat-serde-yaml"] }
+noyalib = { version = "0.0.65", default-features = false, features = ["std", "compat-serde-yaml"] }
 once_cell = "1.21.4"
 portable-pty = "0.9.0"
 ratatui = "0.30.2"
